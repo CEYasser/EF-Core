@@ -1,0 +1,17 @@
+Using Package Manager Console:
+
+Install-Package Microsoft.EntityFrameworkCore -Version 8.0.0
+Install-Package Microsoft.EntityFrameworkCore.SqlServer -Version 8.0.0
+Install-Package Microsoft.EntityFrameworkCore.Tools -Version 8.0.0
+Install-Package Microsoft.EntityFrameworkCore.Design -Version 8.0.0
+
+
+Scaffolding :
+Scaffold-Dbcontext "Server=(localdb)\MSSQLLocalDB;Database=DATABASENAME;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
+
+
+
+Microsoft.EntityFrameworkCore
+Microsoft.EntityFrameworkCore.SqlServer
+Microsoft.EntityFrameworkCore.Tools
+Microsoft.EntityFrameworkCore.Design
