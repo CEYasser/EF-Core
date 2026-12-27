@@ -1,17 +1,38 @@
-Using Package Manager Console:
-
+Using Package Manager Console examlpe:
 Install-Package Microsoft.EntityFrameworkCore -Version 8.0.0
-Install-Package Microsoft.EntityFrameworkCore.SqlServer -Version 8.0.0
-Install-Package Microsoft.EntityFrameworkCore.Tools -Version 8.0.0
-Install-Package Microsoft.EntityFrameworkCore.Design -Version 8.0.0
-
 
 Scaffolding :
 Scaffold-Dbcontext "Server=(localdb)\MSSQLLocalDB;Database=DATABASENAME;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
 
-
-
+Packages:
 Microsoft.EntityFrameworkCore
 Microsoft.EntityFrameworkCore.SqlServer
 Microsoft.EntityFrameworkCore.Tools
 Microsoft.EntityFrameworkCore.Design
+Microsoft.Extensions.Configuration
+Microsoft.Extensions.Configuration.Binder
+Microsoft.Extensions.Configuration.Json
+
+Connection string example:
+{  
+"ConnectionStrings": {  
+  "DefaultConnection": "Server=(localdb)\MSSQLLocalDB;Database=BookstoreDb;Trusted_Connection=True;TrustServerCertificate=True;"  }
+}
+
+
+Do this in program.cs in API project :
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<BookstoreDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    )
+);
+
+Do this in controller :
+        private readonly BookstoreDbContext _context;
+        public BookStoreController(BookstoreDbContext context)
+        {
+            _context = context;
+        }
+
+
